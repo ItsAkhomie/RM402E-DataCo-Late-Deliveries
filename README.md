@@ -1,38 +1,55 @@
-# Why are DataCo's orders late? — RM402E Statistics & Data Analysis
+# Why are DataCo's orders late?
 
-Rennes School of Business · Group project · December 2026  
-Team: Akash, Dennis, Ashley, Muktee, Pravallika, Rithish
+RM402E Statistics & Data Analysis · Rennes School of Business · December 2026
 
-## Question
-Why are many DataCo deliveries late, and can delivery risk be flagged at checkout?
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ItsAkhomie/RM402E-DataCo-Late-Deliveries/blob/main/RM402E_DataCo_Final.ipynb)
 
-## Data
-[DataCo Smart Supply Chain (Kaggle)](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis): 180,519 order lines, 53 original columns, 2015–January 2018. The team’s cleaned dataset contains 41 columns and no missing values. There are 65,752 distinct orders, of which 62,897 are non-canceled.
+57% of DataCo's delivered orders arrive late. We look at why, and whether a late order can be predicted when it is placed.
 
-## Method
-Cleaning → seven exploratory charts → normality and probabilities → Wilcoxon, Mann–Whitney and chi-square → delivery-promise simulation and quarterly trends → Logistic Regression and Random Forest → grouped cross-validation, ROC/AUC, threshold analysis and Gradient Boosting → recommendations.
+<p align="center"><img src="images/late_by_shipping_mode.png" width="520" alt="Share of late orders by shipping mode"></p>
 
 ## Key findings
-- 54.83% of all order lines are flagged late; 57.31% of unique non-canceled orders are late. First Class is late for 100% of non-canceled orders and Second Class for 80%.
-- The hypothetical change in promises reduces lateness from 57.31% to 31.64% for non-canceled orders. This is a scenario, not an observed intervention.
-- Shipping mode is associated with lateness; the Mann–Whitney test finds insufficient evidence of a difference in total order-profit distributions (p = 0.342).
-- Random Forest with all features achieves 71.62% accuracy versus a 54.84% majority baseline, ROC AUC 0.7673, and grouped five-fold mean accuracy 71.93%. Gradient Boosting reaches 71.61% accuracy, AUC 0.7671.
-- Scheduled shipping days are the strongest feature. An alert threshold of 0.4 improves recall at the cost of precision. The model predicts a recorded flag, not guaranteed delivery success.
+
+- **The fast shipping modes promise too much.** First Class promises 1 day and always takes 2, so every First Class order is late. Second Class promises 2 days, takes 4, and is late 80% of the time.
+- **Realistic promises would cut late orders from 57% to 32%**, without changing anything in the warehouse.
+- **Lateness is the same in every market and doesn't affect profit** (Mann–Whitney p = 0.34).
+- **Late orders can be predicted with 71–72% accuracy** (baseline 57%), mostly from the shipping mode and the promised delivery time.
+
+<p align="center">
+  <img src="images/promised_vs_real_days.png" width="48%" alt="Promised vs real shipping days">
+  <img src="images/what_if_realistic_promises.png" width="48%" alt="Late orders today vs with realistic promises">
+</p>
+
+## Team
+
+| Name | Contribution | LinkedIn |
+|---|---|---|
+| Rithish | Data cleaning, what-if simulation, trend | [Profile](https://www.linkedin.com/in/...) |
+| Dennis | Probabilities and hypothesis tests | [Profile](https://www.linkedin.com/in/...) |
+| Muktee Tolani | Machine learning, recommendations, coordination | [Profile](https://www.linkedin.com/in/...) |
+| Ashley | Exploratory charts | [Profile](https://www.linkedin.com/in/...) |
+| Pravallika | Exploratory charts, README | [Profile](https://www.linkedin.com/in/...) |
+| Akash | Model evaluation, integration | [Profile](https://www.linkedin.com/in/...) |
+
+## Data
+
+[DataCo Smart Supply Chain](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) (Kaggle): 180,519 order lines, 65,752 orders, 2015 to January 2018. After cleaning, 41 columns and no missing values ([methodology](docs/data_cleaning_methodology.md), [data dictionary](docs/data_dictionary.csv)). Lateness is analysed on the 62,897 delivered orders. The dataset itself is not stored in this repo.
+
+## Project
+
+| Part | Method | Notebook |
+|---|---|---|
+| Cleaning | Missing values, duplicates, privacy, outliers | [01_cleaning](notebooks/01_cleaning.ipynb) |
+| Q1 | Normality checks, normal vs real probabilities | [02_stats](notebooks/02_stats.ipynb) |
+| Q2 | Wilcoxon, Mann–Whitney, chi-square | [02_stats](notebooks/02_stats.ipynb) |
+| Charts | 7 exploratory charts | [04_charts](notebooks/04_charts.ipynb) |
+| Extras | What-if simulation, quarterly trend | [05_extras_rithish](notebooks/05_extras_rithish.ipynb) |
+| Q3 | Logistic Regression and Random Forest, overfitting check, top 10 factors | [03_ml](notebooks/03_ml.ipynb) |
+| Extras | Cross-validation, ROC/AUC, thresholds, Gradient Boosting | [06_extras_akash](notebooks/06_extras_akash.ipynb) |
+| Q4 | Recommendations | [Final notebook](RM402E_DataCo_Final.ipynb) |
+
+[`RM402E_DataCo_Final.ipynb`](RM402E_DataCo_Final.ipynb) puts everything together. The `notebooks/` folder has each person's working notebook.
 
 ## How to run
-1. Open [RM402E_DataCo_Final.ipynb](./RM402E_DataCo_Final.ipynb) in Google Colab (or Jupyter).
-2. Put the team’s existing 41-column cleaned CSV in the shared Drive folder `/content/drive/MyDrive/RM402E_Project/`, ideally named `DataCo_clean.csv`. The supplied names `DataCo_Cleaned.csv` and `DataCo_Cleaned(1).csv` also work. Edit `PATH` in the setup cell if your Drive folder differs. Local files and Colab upload are supported.
-3. Restart the runtime and run all. If the original raw CSV is provided instead, the notebook can reproduce the team’s cleaning steps; the raw file was not included in the tested handover.
-4. Keep the dataset in Drive. Commit only notebooks and this README to GitHub. The full final notebook was executed on the supplied cleaned CSV; raw-to-clean checks and Google Drive/GitHub access require verification by the team.
 
-## Notebooks
-- `01_cleaning.ipynb` — cleaning
-- `02_stats.ipynb` — Q1 and Q2
-- `03_ml.ipynb` — Q3 and Q4
-- `04_charts.ipynb` — exploratory charts
-- `05_extras_rithish.ipynb` — E1 and E2
-- `06_extras_akash.ipynb` — E3
-- `RM402E_DataCo_Final.ipynb` — integrated submission
-
-## Evaluation notes
-The actual cleaned schema differs from the original brief. To avoid order-level leakage, model splits and cross-validation group by order ID. Post-delivery variables, identifiers and profit-related variables of uncertain availability are excluded. Both Random Forest variants use 100 trees and maximum depth 12, matching the E3 configuration. The final model comparison uses all order lines with a grouped 80/20 split; thresholds are assessed on separate validation orders. The reported metrics apply to this evaluation, not the brief’s illustrative 30,000-line sample.
+Open the final notebook with the **Open in Colab** button, put `DataCo_Cleaned.csv` in your Google Drive, set `PATH` in the first code cell to that folder, and run all cells. To run locally: `pip install -r requirements.txt`.

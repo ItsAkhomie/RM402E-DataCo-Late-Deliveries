@@ -1,0 +1,42 @@
+column,original_column,description,type
+payment_type,Type,Type of transaction made,object
+actual_shipping_days,Days for shipping (real),Actual shipping days of the purchased product,int64
+scheduled_shipping_days,Days for shipment (scheduled),Days of scheduled delivery of the purchased product,int64
+delivery_status,Delivery Status,"Delivery status of orders: Advance shipping , Late delivery , Shipping canceled , Shipping on time",object
+late_delivery_risk,Late_delivery_risk,"Source flag: 1 for Late delivery; 0 otherwise, including canceled shipments.",int64
+category_id,Category Id,Product category code,int64
+category_name,Category Name,Description of the product category,object
+customer_city,Customer City,City where the customer made the purchase,object
+customer_country,Customer Country,Country where the customer made the purchase,object
+customer_id,Customer Id,Customer ID,int64
+customer_segment,Customer Segment,"Types of Customers: Consumer , Corporate , Home Office",object
+customer_state,Customer State,State to which the store where the purchase is registered belongs,object
+department_id,Department Id,Department code of store,int64
+department_name,Department Name,Department name of store,object
+market,Market,"Market to where the order is delivered : Africa , Europe , LATAM , Pacific Asia , USCA",object
+order_city,Order City,Destination city of the order,object
+order_country,Order Country,Destination country of the order,object
+order_date,order date (DateOrders),Order timestamp; ISO format.,datetime
+order_id,Order Id,Order code,int64
+discount_amount,Order Item Discount,Order item discount value,float64
+discount_rate,Order Item Discount Rate,Original rounded discount rate.,float64
+order_item_id,Order Item Id,Order item code,int64
+profit_ratio,Order Item Profit Ratio,Order Item Profit Ratio,float64
+quantity,Order Item Quantity,Number of products per order,int64
+gross_sales,Sales,"Recorded gross sales per order item, before discount.",float64
+net_sales,Order Item Total,Recorded sales after discount per order item.,float64
+profit,Order Profit Per Order,Recorded profit per order item; negative values are valid.,float64
+order_region,Order Region,"Region of the world where the order is delivered :  Southeast Asia ,South Asia ,Oceania ,Eastern Asia, West Asia , West of USA , US Center , West Africa, Central Africa ,North Africa ,Western Europe ,Northern , Caribbean , South America ,East Africa ,Southern Europe , East of USA ,Canada ,Southern Africa , Central Asia ,  Europe , Central America, Eastern Europe , South of  USA",object
+order_state,Order State,State of the region where the order is delivered,object
+order_status,Order Status,"Order Status : COMPLETE , PENDING , CLOSED , PENDING_PAYMENT ,CANCELED , PROCESSING ,SUSPECTED_FRAUD ,ON_HOLD ,PAYMENT_REVIEW",object
+product_id,Product Card Id,Product code,int64
+product_name,Product Name,Product Name,object
+unit_price,Product Price,Recorded product unit price before discount.,float64
+shipping_date,shipping date (DateOrders),Shipping timestamp; ISO format.,datetime
+shipping_mode,Shipping Mode,"The following shipping modes are presented : Standard Class , First Class , Second Class , Same Day",object
+shipping_delay_days,Derived,Actual calendar shipping days minus scheduled shipping days.,int64
+order_year,Derived,Year of order date.,int64
+order_month,Derived,Year-month of order date (YYYY-MM).,object
+effective_discount_rate,Derived,Calculated discount amount divided by gross sales.,float64
+loss_flag,Derived,1 if recorded profit is negative; otherwise 0.,int64
+shipment_not_canceled,Derived,1 if delivery status is not Shipping canceled; otherwise 0.,int64
