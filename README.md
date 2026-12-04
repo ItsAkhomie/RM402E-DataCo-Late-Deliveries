@@ -26,7 +26,7 @@ RM402E Statistics & Data Analysis · Rennes School of Business · December 2026
 |---|---|---|
 | Rithish | Data cleaning, what-if simulation, trend | [Profile](https://www.linkedin.com/in/rithish-ragavendhra-muralidharan-972085367/) |
 | Dennis | Probabilities and hypothesis tests | [Profile](https://www.linkedin.com/in/dennis-seyram-aglago-cofie-513570135/) |
-| Muktee Tolani | Machine learning, recommendations, coordination | [Profile](https://www.linkedin.com/in/mukteetolani/) |
+| Muktee | Machine learning, recommendations, coordination | [Profile](https://www.linkedin.com/in/mukteetolani/) |
 | Ashley | Exploratory charts | [Profile](https://www.linkedin.com/in/ashleytheresalopez/) |
 | Pravalika | Exploratory charts, README | [Profile](https://www.linkedin.com/in/pravalika-gunnala) |
 | Akash | Model evaluation, integration | [Profile](https://www.linkedin.com/in/akash-radhakrishna-pillai-60ab4a2a2?utm_source=share_via&utm_content=profile&utm_medium=member_ios) |
